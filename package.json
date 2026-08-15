@@ -74,9 +74,9 @@
   },
   "dependencies": {
     "@testing-library/svelte": "^5.4.2",
-    "@testing-library/user-event": "^14.6.1",
+    "@testing-library/user-event": "^14.6.4",
     "bits-ui": "^2.18.1",
-    "jsdom": "^29.1.1",
+    "jsdom": "^30.0.1",
     "lucide-svelte": "^1.0.1",
     "zod": "^4.4.3"
   }
