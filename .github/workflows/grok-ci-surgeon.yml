@@ -74,7 +74,7 @@ jobs:
 
       - name: Check out PR branch
         if: steps.pr.outputs.skip_reason == '' && steps.pr.outputs.run_attempt != '1'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ steps.pr.outputs.head_sha }}
