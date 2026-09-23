@@ -34,7 +34,7 @@ jobs:
 
       - name: Check out PR branch
         if: steps.guard.outputs.skip_reason == ''
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ github.event.pull_request.head.sha }}
