@@ -45,6 +45,24 @@ describe('workflow structure invariants', () => {
     expect(jobNames).toContain('build');
   });
 
+  it('runs dependency review only for pull requests while keeping push builds gated', () => {
+    const workflow = readWorkflow('ci.yml');
+    expect(workflow).toMatchObject({
+      on: { push: expect.anything(), pull_request: expect.anything() },
+      jobs: {
+        'dependency-review': {
+          steps: expect.arrayContaining([
+            expect.objectContaining({
+              uses: 'actions/dependency-review-action@v4',
+              if: "github.event_name == 'pull_request'",
+            }),
+          ]),
+        },
+        build: { needs: expect.arrayContaining(['dependency-review']) },
+      },
+    });
+  });
+
   it('release.yml requires proof jobs before build and publish', () => {
     const wf = readWorkflow('release.yml');
     expect(wf).not.toBeNull();
